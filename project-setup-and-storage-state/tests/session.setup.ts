@@ -4,10 +4,13 @@ const AUTH_FILE = ".auth/user.json"
 
 setup("authenticate", async ({ page }) => {
   await page.goto("https://app.checklyhq.com")
+  if (!process.env.USER || !process.env.PW) {
+    throw new Error("Environment variables USER and PW must be set before running setup.")
+  }
   await page
     .getByPlaceholder("yours@example.com")
-    .fill(process.env.USER as string)
-  await page.getByPlaceholder("your password").fill(process.env.PW as string)
+    .fill(process.env.USER)
+  await page.getByPlaceholder("your password").fill(process.env.PW)
   await page.getByLabel("Log In").click()
   await expect(page.getByLabel("Home")).toBeVisible()
   await page.context().storageState({ path: AUTH_FILE })

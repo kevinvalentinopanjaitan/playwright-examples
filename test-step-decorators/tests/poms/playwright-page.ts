@@ -23,7 +23,7 @@ export class PlaywrightPage {
   }
 
   @step('Search for "Writing tests"')
-  async search(query) {
+  async search(query: string) {
     await this.searchBtn.click()
     await this.searchInput.fill(query)
     await this.page.getByRole("link", { name: "Writing tests" }).click()
